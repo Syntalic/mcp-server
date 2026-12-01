@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **The package names Synthia.** The npm description and README now lead with "Synthia by Syntalic" and
+  CPG shelf data, and the keywords add `synthia`, `cpg`, `ecommerce`, `retail-data`, `price-monitoring`
+  and `mpp`. An AEO audit (2026-12-01) found agents describing the package only as a "Pricing
+  Intelligence API", from a stale stats site. `mcpName` is set so the package can be listed in the
+  official MCP registry (`mcp-publisher init`, then `mcp-publisher publish`, after the next npm release).
+
 ## 0.14.0
 
 ### Fixed
