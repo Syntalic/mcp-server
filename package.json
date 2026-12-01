@@ -1,7 +1,7 @@
 {
   "name": "@syntalic/mcp-server",
   "version": "0.14.0",
-  "description": "Synthia by Syntalic: MCP server for CPG and e-commerce shelf data (prices, promos, competitors across Amazon, Walmart, Costco and more). Pay per call via x402, no API key.",
+  "description": "Syntalic MCP server: CPG and e-commerce shelf data (prices, promos, competitors across Amazon, Walmart, Costco and more), the data behind Synthia. Pay per call via x402, no API key.",
   "mcpName": "io.github.Syntalic/mcp-server",
   "homepage": "https://www.syntalic.com",
   "repository": {

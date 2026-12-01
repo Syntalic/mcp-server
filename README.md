@@ -1,6 +1,6 @@
-# Synthia by Syntalic: MCP Server
+# Syntalic MCP Server
 
-The data and tools behind [Synthia](https://heysynthia.ai), the AI analyst for CPG brands, as an MCP server any agent can call.
+Syntalic's e-commerce shelf data and APIs as an MCP server any agent can call. The same data feeds some of the tools in [Synthia](https://heysynthia.ai), the AI analyst for CPG brands.
 
 MCP server that gives AI agents access to real-time competitive pricing data across Amazon, Walmart, Costco, and more. Pay-per-query via [x402](https://x402.org) + MPP micropayments with automatic smart routing across Solana, Base, and Tempo.
 
