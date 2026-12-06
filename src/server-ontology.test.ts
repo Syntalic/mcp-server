@@ -295,7 +295,7 @@ describe("the playbooks and the rules", () => {
       for (const m of p.text.matchAll(/`([a-z]+_[a-z_]+)`/g)) {
         const word = m[1]!;
         // a backticked snake_case word is a tool name unless it is a field or a parameter
-        const FIELDS = new Set(["price_index", "brand_source", "banded_from", "brand_products", "category_root", "aggregate_by", "not_observed_at", "channels_not_observed", "retailers_scanned", "suggested_next_calls", "co_equal", "brand_id", "entity_uid", "physical_store", "not_observed", "also_ok", "carried_at"]);
+        const FIELDS = new Set(["retailer_id", "price_index", "brand_source", "banded_from", "brand_products", "category_root", "aggregate_by", "not_observed_at", "channels_not_observed", "retailers_scanned", "suggested_next_calls", "co_equal", "brand_id", "entity_uid", "physical_store", "not_observed", "also_ok", "carried_at"]);
         if (FIELDS.has(word)) continue;
         // A tool hidden while its route is dark (inflation_tracker): the playbooks are generated from the
         // API repo's shared/playbooks, whose text is changed there, not here.
@@ -311,8 +311,11 @@ describe("the playbooks and the rules", () => {
     const headings = [...METRICS.text.matchAll(/^## (\S+)/gm)].map((m) => m[1]!);
     const toolLines = [...METRICS.text.matchAll(/^Tool `([a-z_]+)`, field `([^`]+)`/gm)];
     assert.ok(headings.length >= 20, `only ${headings.length} entries`);
-    // every metric entry (all but the two envelope entries at the end) names the tool that returns it
-    assert.equal(toolLines.length, headings.length - 2);
+    // every metric entry names the tool that returns it, except the envelope entries ("(on every answer)":
+    // coverage, freshness and, since the 2026-12 playbooks, offer_age), which every tool returns
+    const envelope = [...METRICS.text.matchAll(/^## \S+ \(on every answer\)/gm)].length;
+    assert.ok(envelope >= 2, `only ${envelope} envelope entries`);
+    assert.equal(toolLines.length, headings.length - envelope);
     for (const m of toolLines) {
       if (HIDDEN_ROUTE_TOOLS.includes(m[1]!)) continue; // as above: generated text, changed upstream
       assert.ok(names.has(m[1]!), `${m[2]} is said to come from \`${m[1]}\`, which is not a tool of this server`);

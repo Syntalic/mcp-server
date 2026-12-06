@@ -333,7 +333,7 @@ export async function createServer(config: ServerConfig): Promise<McpServer> {
 
   server.tool(
     "browse_categories",
-    "Browse the product category tree with per-node product counts. FREE — no payment. Pass parent_path to drill into a subtree.",
+    "Browse the product category tree with per-node counts. FREE — no payment. Pass parent_path to drill into a subtree. Counts: product_count and listing_count count listings (the same item at three retailers is three); entity_count counts products matched as one across retailers. Quote entity_count when the question is how many products.",
     {
       parent_path: z
         .string()
@@ -355,7 +355,7 @@ export async function createServer(config: ServerConfig): Promise<McpServer> {
 
   server.tool(
     "list_retailers",
-    "List the retailers (platforms) in the catalog with product counts, countries covered, and freshness. FREE — no payment.",
+    "List the retailers (platforms) in the catalog with counts, countries covered, and freshness. FREE — no payment. Counts: product_count and listing_count count listings (the same item at three retailers is three); entity_count counts products matched as one across retailers. Quote entity_count when the question is how many products.",
     {
       limit: z.number().int().min(1).max(500).optional().describe("Page size (default 100)"),
       offset: z.number().int().min(0).optional().describe("Pagination offset"),
@@ -367,7 +367,7 @@ export async function createServer(config: ServerConfig): Promise<McpServer> {
 
   server.tool(
     "list_brands",
-    "List the brands in the catalog with product counts. FREE — no payment. Optional q prefix-matches the brand name (case/punctuation-insensitive: 'sam' → Samsung).",
+    "List the brands in the catalog with counts. FREE — no payment. Optional q prefix-matches the brand name (case/punctuation-insensitive: 'sam' → Samsung). Counts: product_count and listing_count count listings (the same item at three retailers is three); entity_count counts products matched as one across retailers. Quote entity_count when the question is how many products.",
     {
       q: z.string().optional().describe("Prefix filter on the brand name"),
       limit: z.number().int().min(1).max(500).optional().describe("Page size (default 100)"),
