@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **MCP Registry and Glama metadata.** `package.json` carries `mcpName` (`io.github.Syntalic/mcp-server`),
+  `server.json` describes the server for the official MCP Registry, and `glama.json` names the maintainer
+  for Glama. The registry only accepts the server once an npm version with `mcpName` is published, so the
+  next release has to bump `server.json`'s two versions with `package.json` (a test checks they match),
+  then run `mcp-publisher login github` and `mcp-publisher publish`.
+
 ## 0.14.0
 
 ### Fixed
