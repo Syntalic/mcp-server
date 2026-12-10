@@ -2,7 +2,7 @@
   "name": "@syntalic/mcp-server",
   "version": "0.14.0",
   "mcpName": "io.github.Syntalic/mcp-server",
-  "description": "MCP server for the Syntalic Pricing Intelligence API — pay-per-query via x402",
+  "description": "MCP server for the Syntalic CPG Analytics API — pay-per-query via x402",
   "homepage": "https://www.syntalic.com",
   "repository": {
     "type": "git",

@@ -69,7 +69,7 @@ export function createPrompter(
 
 export function printHelp() {
   console.log(`
-  Syntalic Pricing Intelligence — MCP Server
+  Syntalic CPG Analytics — MCP Server
 
   Usage:
     npx @syntalic/mcp-server                 Start the MCP server (default)
@@ -212,7 +212,7 @@ export async function runSetup(opts: SetupOptions = {}) {
   const rl = createPrompter();
   try {
     console.log("");
-    console.log("  Syntalic Pricing Intelligence — Setup");
+    console.log("  Syntalic CPG Analytics — Setup");
     console.log("  ───────────────────────────────────");
     console.log("");
 
@@ -356,7 +356,7 @@ export async function runExportKeys() {
 
 export async function runInfo() {
   console.log("");
-  console.log("  Syntalic Pricing Intelligence — Status");
+  console.log("  Syntalic CPG Analytics — Status");
   console.log("  ────────────────────────────────────");
   console.log("");
 
