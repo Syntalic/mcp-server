@@ -1,6 +1,6 @@
-# Syntalic Pricing Intelligence MCP Server
+# Syntalic CPG Analytics MCP Server
 
-MCP server that gives AI agents access to real-time competitive pricing data across Amazon, Walmart, Costco, and more. Pay-per-query via [x402](https://x402.org) + MPP micropayments with automatic smart routing across Solana, Base, and Tempo.
+MCP server that gives AI agents CPG analytics: retail prices, promotions, shelf and social data across Amazon, Walmart, Costco, and more. Pay-per-query via [x402](https://x402.org) + MPP micropayments with automatic smart routing across Solana, Base, and Tempo.
 
 ## Quick Start
 

@@ -110,7 +110,7 @@ if (envEvmKey && envSolanaKey) {
   if (isNew) {
     console.error([
       "",
-      "  New multi-chain wallet generated for Syntalic Pricing Intelligence API",
+      "  New multi-chain wallet generated for Syntalic CPG Analytics API",
       "",
       "  Base / Tempo (EVM): " + wallet.evmAddress,
       "  Solana:             " + wallet.solanaAddress,
