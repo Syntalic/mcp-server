@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Syntalic/mcp-server",
+  "title": "Syntalic",
+  "description": "Retail prices, promotions, shelf and social data for CPG brands. Pay per query in USDC via x402.",
+  "websiteUrl": "https://www.syntalic.com",
+  "repository": {
+    "url": "https://github.com/Syntalic/mcp-server",
+    "source": "github"
+  },
+  "version": "0.14.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@syntalic/mcp-server",
+      "version": "0.14.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SYNTALIC_EVM_PRIVATE_KEY",
+          "description": "Optional. Your own EVM wallet key (Base, Tempo). Without it, run --setup to create a wallet.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "SYNTALIC_SOLANA_PRIVATE_KEY",
+          "description": "Optional. Your own Solana wallet key (base58). Without it, run --setup to create a wallet.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "SYNTALIC_PAYMENT_NETWORK",
+          "description": "Optional. Pay on one chain only: solana, base or tempo.",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
