@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.14.1
+
+No code changes: this release exists so the npm package carries `mcpName` and the MCP Registry accepts it.
+
+### Changed
+
+- **Name: Syntalic CPG Analytics API** (was Pricing Intelligence) in the README, `package.json` and the setup banners (#49).
 
 ### Added
 
