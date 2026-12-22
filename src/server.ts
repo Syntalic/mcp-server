@@ -380,7 +380,7 @@ export async function createServer(config: ServerConfig): Promise<McpServer> {
 
   server.tool(
     "coverage_map",
-    "See where the catalog is deep vs thin: priced product counts and a quality status per retailer × country × category: serving, thin or stale (from how many prices were read in the last 90 days; also stale when none was read in the last 30). FREE — no payment. Use this to check whether a paid query will hit good data before you spend. Filter by country, platform, category_root, or quality_status.",
+    "See where the catalog is deep vs thin: priced product counts and a quality status per retailer × country × category: serving, thin or stale (from how many products had a price read in the last 90 days; also stale when none was read in the last 30). FREE — no payment. Use this to check whether a paid query will hit good data before you spend. Filter by country, platform, category_root, or quality_status.",
     {
       country: countrySchema,
       platform: z.string().optional().describe("Filter to a platform (e.g. amazon, walmart)"),
