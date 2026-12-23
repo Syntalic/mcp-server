@@ -9,7 +9,6 @@
   Agents read 17,008 listings as 17,008 products (SYNLBS-292). The descriptions now say so and name the two
   fields the API added beside it (Crush-Rewards/syntalic #1832): `listing_count` (the same figure) and
   `entity_count` (products matched as one across retailers), the one to quote for "how many products".
-
 - **`coverage_map` says when its status is stale (SYNLBS-918).** The status counts products, and is also stale when
   nothing was read in 30 days.
 

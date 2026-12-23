@@ -8,12 +8,12 @@
     "url": "https://github.com/Syntalic/mcp-server",
     "source": "github"
   },
-  "version": "0.14.1",
+  "version": "0.14.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@syntalic/mcp-server",
-      "version": "0.14.1",
+      "version": "0.14.2",
       "transport": {
         "type": "stdio"
       },
