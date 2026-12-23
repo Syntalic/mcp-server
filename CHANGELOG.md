@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.14.2
+
+### Fixed
+
+- **The free list tools say what their counts count (SYNLBS-420).** On `browse_categories`, `list_retailers`
+  and `list_brands`, the API's `product_count` counts listings: the same item at three retailers is three.
+  Agents read 17,008 listings as 17,008 products (SYNLBS-292). The descriptions now say so and name the two
+  fields the API added beside it (Crush-Rewards/syntalic #1832): `listing_count` (the same figure) and
+  `entity_count` (products matched as one across retailers), the one to quote for "how many products".
+
+- **`coverage_map` says when its status is stale (SYNLBS-918).** The status counts products, and is also stale when
+  nothing was read in 30 days.
+
+### Changed
+
+- **Playbooks re-vendored from Crush-Rewards/syntalic `main`.** `positioning` is the price tier wherever an
+  answer has one (#1847), and the metric definitions add `offer_age`, a third entry every answer carries.
+  The playbook tests count those envelope entries rather than assuming two, and treat `retailer_id` as the
+  parameter it is (the measure tools take it), not a tool name.
+
 ## 0.14.1
 
 No code changes: this release exists so the npm package carries `mcpName` and the MCP Registry accepts it.
