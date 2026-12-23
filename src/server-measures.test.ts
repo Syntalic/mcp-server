@@ -341,6 +341,8 @@ describe("coverage_map", () => {
     const status = (tool.inputSchema.properties as Record<string, { enum?: string[] }>).quality_status;
     assert.deepEqual(status?.enum, ["serving", "thin", "stale"]);
     assert.match(tool.description ?? "", /serving, thin or stale/);
+    // Stale by age as well as by volume (SYNLBS-918).
+    assert.match(tool.description ?? "", /how many products had a price read in the last 90 days; also stale when none was read in the last 30\)/);
     assert.doesNotMatch(tool.description ?? "", /unmanaged|empty/);
     await client.callTool({ name: "coverage_map", arguments: { quality_status: "stale" } });
     assert.equal(seen[0]!.searchParams.get("quality_status"), "stale");
