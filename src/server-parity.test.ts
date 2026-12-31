@@ -94,4 +94,17 @@ describe("MCP tool registry", () => {
     }
     assert.deepEqual(missing, [], `paid tools with no price in the description: ${missing.join(", ")}`);
   });
+
+  it("tells agents that product_count counts listings on the free list tools (SYNLBS-420)", () => {
+    // The API's product_count on these routes counts listings; agents read 17,008 listings as
+    // 17,008 products until the descriptions said so (SYNLBS-292). entity_count is the product count.
+    for (const name of ["browse_categories", "list_retailers", "list_brands"]) {
+      const at = code.indexOf(`server.tool(\n    "${name}"`);
+      assert.ok(at >= 0, `${name} not found`);
+      const block = code.slice(at, at + 1500);
+      const description = block.slice(0, block.indexOf("\n    {"));
+      assert.match(description, /product_count and listing_count count listings/, name);
+      assert.match(description, /entity_count counts products matched as one across retailers/, name);
+    }
+  });
 });
